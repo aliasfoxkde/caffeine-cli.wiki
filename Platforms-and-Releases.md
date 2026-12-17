@@ -2,13 +2,13 @@
 
 ## Current status
 
-The current [Linux x86_64 prototype prerelease](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.50cc7b36dd96fff75ed2f413a4ad81f8f44b986d) includes a standalone binary, Amortyx config wrapper, and SHA-256 checksums. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It adds compact `caffeine help --json`; it is not a feature-complete agent runtime.
+The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.50cc7b36dd96fff75ed2f413a4ad81f8f44b986d) includes a standalone binary, Amortyx config wrapper, and SHA-256 checksums. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It adds compact `caffeine help --json`; it is not a feature-complete agent runtime. The official release status identifies the published artifact and does not claim feature parity.
 
 ## Target classes
 
 | Target | Planned delivery | Capability boundary |
 |---|---|---|
-| Linux x86_64 | Prototype binary published | Currently version, launch validation and pipe health only; not agent or terminal parity. |
+| Linux x86_64 | Official prototype release published | Currently version, bounded help, launch validation and pipe health only; not agent or terminal parity. |
 | Linux aarch64 | Standalone CLI/service binary planned | Local process and terminal after target-specific parity and security tests. |
 | macOS x86_64/Apple Silicon | Standalone CLI/service binary | Native process, terminal, signing and packaging tests required. |
 | Windows x86_64/arm64 | Standalone CLI/service binary | Native process, terminal, path, interruption and packaging tests required. |

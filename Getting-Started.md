@@ -28,7 +28,7 @@ The Python reference remains runnable with `uv run python -m a0lite`. For tests,
 
 ## Install status
 
-The Linux x86_64 prototype release is listed on the [releases page](https://github.com/aliasfoxkde/caffeine-cli/releases). Select the newest `v0.1.0.<commit-hash>` prerelease. Releases include `caffeine-linux-x86_64`, `caffeine-amortyx`, and `SHA256SUMS`:
+The official Linux x86_64 prototype release is listed on the [releases page](https://github.com/aliasfoxkde/caffeine-cli/releases). Select the newest `v0.1.0.<commit-hash>` release. It is an official release of an incomplete prototype: version reporting, bounded help, launch validation and `pipe --check` work; agent turns, provider requests and terminal tools do not. Releases include `caffeine-linux-x86_64`, `caffeine-amortyx`, and `SHA256SUMS`:
 
 ```sh
 gh release download TAG --repo aliasfoxkde/caffeine-cli

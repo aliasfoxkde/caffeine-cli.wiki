@@ -4,13 +4,14 @@
 
 | Invocation | Result |
 |---|---|
-| `caffeine --version` | Prints the Rust binary version. |
+| `caffeine --version` or `caffeine --help` | Prints version or concise supported-command help. |
+| `caffeine help --json` | Prints bounded JSON with implemented commands and parsed-only options. |
 | `caffeine pipe --check` | Prints `a0lite pipe 1`; no model or session starts. |
 | `caffeine --config='{"model":"…"}' <command>` | Loads a JSON override before the command. No current command consumes settings. |
 | `caffeine --isolated <command>` | Parses the isolated launch flag; isolated chat behavior is not implemented yet. |
 | `caffeine --session=<id> <command>` | Parses a session target; session forwarding is not implemented yet. |
 
-Unsupported Rust commands exit with status 2 and an in-progress message. Malformed launch flags exit nonzero and report an error on stderr. `caffeine-amortyx pipe --check` tests only the config wrapper; it does not contact Amortyx.
+The Rust binary implements only the listed commands plus launch-option validation. General Python command dispatch is not implemented. Unsupported commands exit with status 2; `caffeine-amortyx pipe --check` tests only the config wrapper and does not contact Amortyx.
 
 ## Python reference
 

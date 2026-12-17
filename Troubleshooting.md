@@ -1,8 +1,8 @@
 # Troubleshooting
 
-## `caffeine-cli` command is missing
+## `caffeine` command is missing
 
-No Caffeine-cli installer is published yet. Build the current prototype with `cargo build --release --locked` and run `target/release/caffeine-cli`. The current `a0lite` command belongs to the separate Python reference install.
+Download the Linux x86_64 binary from [GitHub Releases](https://github.com/aliasfoxkde/caffeine-cli/releases/latest), verify it with `sha256sum --check SHA256SUMS`, and install it as `~/.local/bin/caffeine`. The `a0lite` and `a0` commands belong to the separate Python reference install.
 
 ## Command says support is in progress
 
@@ -10,7 +10,7 @@ The native executable currently handles `--version`, launch validation and `pipe
 
 ## Config appears ignored
 
-Config roots, JSON merging and `.env` parsing exist as library primitives but are not wired into Rust startup yet. Rust launch flags are parsed but isolated settings and persistence are not complete.
+Rust loads trusted config roots and launch overrides at startup, but current commands do not consume settings. Isolated chat settings and persistence are not implemented.
 
 ## Amortyx or OpenCodifier is unavailable
 

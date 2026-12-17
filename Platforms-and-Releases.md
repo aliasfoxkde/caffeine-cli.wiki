@@ -2,13 +2,14 @@
 
 ## Current status
 
-There are no Caffeine-cli release binaries yet. The Rust prototype has not been validated outside the current Linux development environment.
+The first [Linux x86_64 prototype prerelease](https://github.com/aliasfoxkde/caffeine-cli/releases/latest) is published with a standalone binary and SHA-256 checksum. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It is not a feature-complete agent runtime.
 
 ## Target classes
 
 | Target | Planned delivery | Capability boundary |
 |---|---|---|
-| Linux x86_64/aarch64 | Standalone CLI/service binary | Local process and terminal after target-specific parity and security tests. |
+| Linux x86_64 | Prototype binary published | Currently version, launch validation and pipe health only; not agent or terminal parity. |
+| Linux aarch64 | Standalone CLI/service binary planned | Local process and terminal after target-specific parity and security tests. |
 | macOS x86_64/Apple Silicon | Standalone CLI/service binary | Native process, terminal, signing and packaging tests required. |
 | Windows x86_64/arm64 | Standalone CLI/service binary | Native process, terminal, path, interruption and packaging tests required. |
 | iOS/Android | Native client to authenticated Caffeine service | Mobile clients do not claim unrestricted local shell execution. |
@@ -30,4 +31,4 @@ Each release should include concise categorized notes, supported-target artifact
 
 ## Parallel local install
 
-The planned launchers are `caffeine-cli` and `caffeine-cli-amortyx`. They must install beside the existing `a0lite`/`a0` commands and use a separate state home. No installer is published yet; keep the old install and its data untouched during previews.
+The local preview commands are `caffeine` and `caffeine-amortyx`. They install beside the existing `a0lite`/`a0` commands and use separate state homes. No general installer is published yet; keep the old install and its data untouched during previews.

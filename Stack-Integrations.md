@@ -6,7 +6,7 @@ All integrations are proposed until they are connected to the Caffeine-cli runti
 
 Amortyx is the optional OpenAI-compatible router and optimization backend. Caffeine-cli will use its normal configured chat-completions route; it must also support a direct provider when Amortyx is unavailable. Credentials stay in the configured secret source and must never appear in logs or issue reports.
 
-The existing checkout contains an Amortyx launcher for the Python reference. It is not a Caffeine-cli launcher. The Rust integration has not been implemented or live-verified.
+The checkout has two launchers: `a0lite-amortyx` for the Python reference and `caffeine-amortyx` for the Rust preview. The latter isolates state and preselects the Amortyx config, but Rust provider requests are not implemented or live-verified.
 
 ## OpenCodifier
 

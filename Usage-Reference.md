@@ -4,13 +4,13 @@
 
 | Invocation | Result |
 |---|---|
-| `caffeine-cli --version` | Prints the Rust package version. |
-| `caffeine-cli pipe --check` | Prints `a0lite pipe 1`; no model or session starts. |
-| `caffeine-cli --config='{"model":"…"}' <command>` | Parses a JSON object before the command. Most commands are not implemented yet. |
-| `caffeine-cli --isolated <command>` | Parses the isolated launch flag; isolated chat behavior is not implemented yet. |
-| `caffeine-cli --session=<id> <command>` | Parses a session target; session forwarding is not implemented yet. |
+| `caffeine --version` | Prints the Rust binary version. |
+| `caffeine pipe --check` | Prints `a0lite pipe 1`; no model or session starts. |
+| `caffeine --config='{"model":"…"}' <command>` | Loads a JSON override before the command. No current command consumes settings. |
+| `caffeine --isolated <command>` | Parses the isolated launch flag; isolated chat behavior is not implemented yet. |
+| `caffeine --session=<id> <command>` | Parses a session target; session forwarding is not implemented yet. |
 
-Unsupported Rust commands exit with status 2 and an in-progress message. Malformed launch flags exit nonzero and report an error on stderr.
+Unsupported Rust commands exit with status 2 and an in-progress message. Malformed launch flags exit nonzero and report an error on stderr. `caffeine-amortyx pipe --check` tests only the config wrapper; it does not contact Amortyx.
 
 ## Python reference
 
@@ -26,7 +26,7 @@ The Python command set includes provider/model and parameter configuration, term
 
 ## Launch flags
 
-- `--config='{"key":"value"}'` merges JSON launch settings. In Rust, parsing is implemented; the setting layer is still being completed.
+- `--config='{"key":"value"}'` merges JSON launch settings. Rust loads trusted roots and applies the process-local override, but no implemented command consumes the setting yet.
 - `--isolated` requests per-chat settings. Rust currently parses the flag only.
 - `--session=<id>` targets a running session. Rust currently parses the target only.
 - Put launch flags before the command, as in the Python contract. Do not pass launch overrides when forwarding into a running session.

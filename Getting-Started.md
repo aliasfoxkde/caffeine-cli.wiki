@@ -28,12 +28,13 @@ The Python reference remains runnable with `uv run python -m a0lite`. For tests,
 
 ## Install status
 
-The first [Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/latest) is published as `caffeine-linux-x86_64` with `SHA256SUMS`. Verify and install it beside the Python reference:
+The Linux x86_64 prototype release is listed on the [releases page](https://github.com/aliasfoxkde/caffeine-cli/releases). Select the newest `v0.1.0.<commit-hash>` prerelease. Releases include `caffeine-linux-x86_64`, `caffeine-amortyx`, and `SHA256SUMS`:
 
 ```sh
-gh release download --repo aliasfoxkde/caffeine-cli --pattern 'caffeine-linux-x86_64' --pattern 'SHA256SUMS'
+gh release download <tag> --repo aliasfoxkde/caffeine-cli
 sha256sum --check SHA256SUMS
 install -m 0755 caffeine-linux-x86_64 ~/.local/bin/caffeine
+install -m 0755 caffeine-amortyx ~/.local/bin/caffeine-amortyx
 ```
 
 The `caffeine` command uses `$HOME/.caffeine-cli`; `caffeine-amortyx` uses `$HOME/.caffeine-amortyx`. Neither changes `a0lite`, `a0`, or their data. The Amortyx wrapper is configuration only until provider transport is implemented.

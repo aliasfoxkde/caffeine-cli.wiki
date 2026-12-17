@@ -2,7 +2,7 @@
 
 ## `caffeine` command is missing
 
-Download the Linux x86_64 binary from [GitHub Releases](https://github.com/aliasfoxkde/caffeine-cli/releases/latest), verify it with `sha256sum --check SHA256SUMS`, and install it as `~/.local/bin/caffeine`. The `a0lite` and `a0` commands belong to the separate Python reference install.
+Download the Linux x86_64 binary, `caffeine-amortyx` wrapper and checksums from the [GitHub releases page](https://github.com/aliasfoxkde/caffeine-cli/releases). Verify assets with `sha256sum --check SHA256SUMS`, then install the commands under `~/.local/bin`. The `a0lite` and `a0` commands belong to the separate Python reference install.
 
 ## Command says support is in progress
 

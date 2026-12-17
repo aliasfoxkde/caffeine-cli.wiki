@@ -2,7 +2,7 @@
 
 ## Current status
 
-The first [Linux x86_64 prototype prerelease](https://github.com/aliasfoxkde/caffeine-cli/releases/latest) is published with a standalone binary and SHA-256 checksum. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It is not a feature-complete agent runtime.
+The Linux x86_64 prototype prerelease is listed on the [releases page](https://github.com/aliasfoxkde/caffeine-cli/releases) with a standalone binary, Amortyx config wrapper, and SHA-256 checksums. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It is not a feature-complete agent runtime.
 
 ## Target classes
 
@@ -31,4 +31,4 @@ Each release should include concise categorized notes, supported-target artifact
 
 ## Parallel local install
 
-The local preview commands are `caffeine` and `caffeine-amortyx`. They install beside the existing `a0lite`/`a0` commands and use separate state homes. No general installer is published yet; keep the old install and its data untouched during previews.
+The local preview commands are `caffeine` and `caffeine-amortyx`. They install beside the existing `a0lite`/`a0` commands and use separate state homes. The Amortyx wrapper only preselects config; provider transport is not implemented. No general installer is published yet; keep the old install and its data untouched during previews.

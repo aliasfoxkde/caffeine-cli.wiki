@@ -25,7 +25,7 @@ Cargo package versions remain valid three-part SemVer, such as `0.1.0`. Git rele
 v<major>.<minor>.<patch>.<commit-hash>
 ```
 
-Example: `v0.1.0.1a2b3c4d`. The tag identifies the exact source while Cargo retains valid package metadata.
+Example: `v0.1.0.13d0fa7970b2a0aa16d7f7924952d32848281558`. The full commit hash identifies the exact source while Cargo retains valid package metadata.
 
 Each release should include concise categorized notes, supported-target artifacts, SHA-256 checksums, build/toolchain metadata and provenance. Do not publish a target without its tests. Python reference packaging remains separate from Caffeine-cli releases.
 

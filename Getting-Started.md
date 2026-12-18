@@ -10,7 +10,7 @@ cargo build --release --locked
 ./target/release/caffeine pipe --check
 ```
 
-Native Rust currently supports version reporting, bounded help, launch validation and `pipe --check`. Bare startup and unported commands use the installed `a0lite` compatibility runtime. That runtime provides agent, provider and terminal behavior, but it is still Python rather than Rust parity.
+Native Rust currently supports version reporting, bounded help, launch validation, `models [--json]` for configured OpenAI-compatible providers, and `pipe --check`. Bare startup and unported commands use the installed `a0lite` compatibility runtime. Agent and terminal behavior still runs in Python rather than Rust.
 
 For isolated development, keep state in a temporary home:
 
@@ -28,7 +28,7 @@ The Python reference remains runnable with `uv run python -m a0lite`. For tests,
 
 ## Install status
 
-The [official Linux x86_64 release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.abdbd4b561af1f859c57e0b744519a6e6977a5e5) is a prototype. Select the newest `v0.1.0.<commit-hash>` release. Bare startup and unported commands require the installed `a0lite` executable and use its provider configuration and chat store. Releases include `caffeine-linux-x86_64`, `caffeine-amortyx`, and `SHA256SUMS`:
+The [current official Linux x86_64 release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.11be3d634694b44e84ee61de2563932368031bd5) is a prototype. Select the newest `v0.1.0.<commit-hash>` release. Bare startup and unported commands require the installed `a0lite` executable and use its provider configuration and chat store. Releases include `caffeine-linux-x86_64`, `caffeine-amortyx`, and `SHA256SUMS`:
 
 ```sh
 gh release download TAG --repo aliasfoxkde/caffeine-cli
@@ -37,4 +37,4 @@ install -m 0755 caffeine-linux-x86_64 ~/.local/bin/caffeine
 install -m 0755 caffeine-amortyx ~/.local/bin/caffeine-amortyx
 ```
 
-Native Rust state uses `$HOME/.caffeine-cli`; the Amortyx wrapper selects `$HOME/.caffeine-amortyx` for the native path. Compatibility sessions still use A0 Lite's store. Neither launcher replaces the `a0lite` or `a0` executable.
+Native Rust state uses `$HOME/.caffeine-cli`; `caffeine-amortyx` uses `$HOME/.caffeine-amortyx`. The Amortyx wrapper's bare agent session uses the credential-aware `a0lite-amortyx` compatibility launcher and Python's store. Neither launcher replaces `a0lite` or `a0`.

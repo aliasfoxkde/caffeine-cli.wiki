@@ -6,15 +6,15 @@ Download the Linux x86_64 binary, `caffeine-amortyx` wrapper and checksums from 
 
 ## Command says support is in progress
 
-Native Rust currently handles `--version`, bounded help, launch validation and `pipe --check`. Bare `caffeine` opens an interactive session through installed `a0lite`; unported commands are forwarded there. `caffeine-amortyx` uses `a0lite-amortyx` to load its configured credentials. Agent turns still run in Python, not Rust. MCP, ACP and native tools remain incomplete.
+Native Rust handles `--version`, bounded help, launch validation, `models [--json]` for configured OpenAI-compatible providers, and `pipe --check`. Bare `caffeine` opens an interactive session through installed `a0lite`; unported commands are forwarded there. `caffeine-amortyx` uses `a0lite-amortyx` for agent work and credential loading. Native agent turns, MCP, ACP and terminal tools remain incomplete.
 
 ## Config appears ignored
 
-Rust loads trusted config roots and launch overrides at startup, but current commands do not consume settings. Isolated chat settings and persistence are not implemented.
+`caffeine models` reads trusted config roots below `CAFFEINE_HOME`, including `.env`; inherited process variables take precedence. Other native config consumers and isolated-chat persistence are not implemented. Agent compatibility sessions use A0 Lite's config instead.
 
 ## Amortyx or OpenCodifier is unavailable
 
-Rust does not yet call either service. The Amortyx compatibility launcher can make a real request through the Python reference. Verify the service and model with its documented health/models interface; a successful health probe does not prove a model request works. Never paste API keys into issues or logs.
+`caffeine models` calls the configured OpenAI-compatible provider's `/models` endpoint. This is not an agent turn. The Amortyx compatibility launcher handles agent requests through the Python reference. Verify service health and an actual request separately; never paste API keys into issues or logs.
 
 ## Report a reproducible bug
 

@@ -2,13 +2,13 @@
 
 ## Current status
 
-The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.45b85075e3318faff01f3bbbb6540344cd029a86) includes the native binary, Amortyx wrapper, and SHA-256 checksums. Bare startup and commands not yet ported to Rust use the installed A0 Lite compatibility runtime. `caffeine-amortyx` uses the installed credential-aware `a0lite-amortyx` launcher. This makes the CLI usable during the port; it does not count as Rust feature parity.
+The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.11be3d634694b44e84ee61de2563932368031bd5) includes the native binary, Amortyx wrapper, and SHA-256 checksums. Native commands include version, bounded help, launch validation, model discovery for configured OpenAI-compatible providers, and pipe health. Bare startup and commands not yet ported to Rust use the installed A0 Lite compatibility runtime. `caffeine-amortyx` uses the installed credential-aware `a0lite-amortyx` launcher for agent work. This does not count as Rust feature parity.
 
 ## Target classes
 
 | Target | Planned delivery | Capability boundary |
 |---|---|---|
-| Linux x86_64 | Official prototype release published | Native paths cover version, help, launch validation and pipe health; interactive agent, provider, and terminal behavior uses the Python compatibility runtime. |
+| Linux x86_64 | Official prototype release published | Native paths cover version, help, launch validation, provider model discovery and pipe health; interactive agent and terminal behavior uses the Python compatibility runtime. |
 | Linux aarch64 | Standalone CLI/service binary planned | Local process and terminal after target-specific parity and security tests. |
 | macOS x86_64/Apple Silicon | Standalone CLI/service binary | Native process, terminal, signing and packaging tests required. |
 | Windows x86_64/arm64 | Standalone CLI/service binary | Native process, terminal, path, interruption and packaging tests required. |

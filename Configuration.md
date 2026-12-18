@@ -22,7 +22,7 @@ The global personal root is `$A0LITE_HOME/config/.a0lite`. The installation root
 
 ## Rust status
 
-Rust currently discovers config roots and reads/merges JSON and `.env` values. Config saving, forgetting, process environment precedence, isolated chat layers, exact secret file permissions, and startup wiring are still in progress. Rust config tests use temporary homes; do not use the Rust prototype with live settings yet.
+Native state defaults to `$HOME/.caffeine-cli` (`$HOME/.caffeine-amortyx` for the Amortyx wrapper), with `CAFFEINE_HOME` as an override. `caffeine models [--json]` loads trusted config roots, applies launch-only `--config`, merges `.env`, then overlays inherited process environment, and resolves the selected provider's URL, key, and headers. This only powers the model-list command; provider selection, saving/forgetting settings, isolated-chat layers and secret-file writes are not ported. Bare agent startup continues through the Python compatibility runtime and its A0 Lite state.
 
 ## Safe local tests
 

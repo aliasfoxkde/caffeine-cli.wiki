@@ -6,12 +6,14 @@
 |---|---|
 | `caffeine --version` or `caffeine --help` | Prints version or concise supported-command help. |
 | `caffeine help --json` | Prints bounded JSON with implemented commands and parsed-only options. |
+| `caffeine models` | Prints sorted model IDs from the selected configured OpenAI-compatible provider. |
+| `caffeine models --json` | Prints `{"provider":"…","models":[…]}` for automation. |
 | `caffeine pipe --check` | Prints `a0lite pipe 1`; no model or session starts. |
-| `caffeine --config='{"model":"…"}' <command>` | Loads a JSON override before the command. No current command consumes settings. |
+| `caffeine --config='{"provider":"…"}' models [--json]` | Applies a process-local JSON override before model discovery. |
 | `caffeine --isolated <command>` | Parses the isolated launch flag; isolated chat behavior is not implemented yet. |
 | `caffeine --session=<id> <command>` | Parses a session target; session forwarding is not implemented yet. |
 
-The Rust binary implements the listed native commands plus launch-option validation. Bare `caffeine` starts the installed Python compatibility runtime with isolated chat settings. Unsupported commands are forwarded to that runtime. `caffeine-amortyx` uses the credential-aware Python launcher; provider and agent processing are not native Rust yet.
+The Rust binary implements the listed native commands plus launch-option validation. Bare `caffeine` starts the installed Python compatibility runtime with isolated chat settings. Unsupported commands and nonlocal session targets are forwarded there. `caffeine-amortyx` uses the credential-aware Python launcher for agent work. Native agent turns are not implemented.
 
 ## Python reference
 
@@ -27,7 +29,7 @@ The Python command set includes provider/model and parameter configuration, term
 
 ## Launch flags
 
-- `--config='{"key":"value"}'` merges JSON launch settings. Rust loads trusted roots and applies the process-local override, but no implemented command consumes the setting yet.
+- `--config='{"key":"value"}'` merges JSON launch settings. `models` consumes provider settings; other commands may still forward to Python.
 - `--isolated` requests per-chat settings. Rust currently parses the flag only.
 - `--session=<id>` targets a running session. Rust currently parses the target only.
 - Put launch flags before the command, as in the Python contract. Do not pass launch overrides when forwarding into a running session.

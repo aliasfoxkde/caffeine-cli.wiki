@@ -2,7 +2,7 @@
 
 Caffeine-cli is an AI-first native runtime in development. The original A0 Lite Python code is retained only as the behavioral reference. The goal is one secure runtime for agents and automation, with CLI, API, MCP, ACP and GUI clients.
 
-> **Status:** early Rust prototype. The executable reports its version, shows concise text/JSON help, validates launch options and checks the pipe transport. Startup loads trusted config and launch overrides, but no command consumes those settings yet. It does not run agent turns or execute plugins. The Linux binary is published for local testing; use the Python reference for normal agent work.
+> **Status:** early Rust prototype. Native commands are version, bounded help, launch validation, `models [--json]` for an OpenAI-compatible provider configured in Caffeine state, and `pipe --check`. Bare startup and unported commands run through the installed Python compatibility runtime. Native Rust agent turns, terminal execution, and plugin execution are not implemented. Use the Python reference when you need native parity with current A0 Lite behavior.
 
 ## Start here
 

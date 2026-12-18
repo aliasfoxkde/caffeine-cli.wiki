@@ -6,9 +6,13 @@ One Rust runtime owns config, routing, policy, sessions, agent turns, tools, per
 
 The Python implementation remains the behavioral oracle until supported Rust paths pass differential tests. Keep prompts unchanged during the first port of each runtime path.
 
+## Current milestone
+
+The Linux prototype has native version/help, launch validation, `pipe --check`, and one-shot OpenAI-compatible model discovery. Bare agent startup still uses the installed Python runtime. The next tracked milestone is [one parity-verified native Rust agent turn](https://github.com/aliasfoxkde/caffeine-cli/issues/15), after config snapshot parity and the shared typed request/event contract.
+
 ## Migration sequence
 
-1. Config roots, trust, merged settings, environment, isolated settings and safe writes.
+1. Complete config parity: roots/trust and model-probe snapshot exist; isolated settings, persistence and safe writes remain.
 2. Boot and command registry; aliases, help and errors.
 3. Chat-completions provider, one agent turn and cancellation.
 4. Persistent terminal tool, output limits and structured logs.

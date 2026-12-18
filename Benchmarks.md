@@ -2,17 +2,17 @@
 
 ## Verified measurement
 
-The Rust/Python timing comparison is `pipe --check`, a no-model process-start health check. Eleven interleaved runs from `/var/tmp` produced identical stdout, stderr and exit status:
+The current Rust/Python timing comparison is `pipe --check`, a no-model process-start health check. Eleven interleaved runs from `/var/tmp` on Linux 6.12.107 / Python 3.13.5 produced identical stdout, stderr and exit status:
 
 | Measure | Python reference | Rust release prototype |
 |---|---:|---:|
-| Median wall time | 124.170 ms | 1.493 ms |
-| p95 wall time | 136.927 ms | 1.974 ms |
-| Sampled RSS median | 27,920 KiB | 472 KiB |
+| Median wall time | 159.286 ms | 2.062 ms |
+| p95 wall time | 168.809 ms | 2.682 ms |
+| Sampled RSS median | 29,616 KiB | 364 KiB |
 
-The Rust smoke path was 83× faster at median startup and used 59× less sampled RSS. RSS was sampled every 5 ms; a short-lived peak can be missed. This does not measure an agent turn, model latency, task quality, terminal startup or end-to-end productivity. The binary is about 407 KiB and dynamically links to system libc/libgcc; it is not a universal static binary.
+The Rust smoke path was 77× faster at median startup and used 81× less median sampled RSS. RSS was sampled every 5 ms; a short-lived peak can be missed. This does not measure an agent turn, model latency, task quality, terminal startup or end-to-end productivity. The current release binary is 3,053,808 bytes and dynamically links to system libc/libgcc; it is not a universal static binary.
 
-Source report: [`tests/benchmarks/REPORT.md`](https://github.com/aliasfoxkde/caffeine-cli/blob/main/tests/benchmarks/REPORT.md). Keep future measurements separate if the runtime changes materially.
+Source report and raw data: [`tests/benchmarks/REPORT.md`](https://github.com/aliasfoxkde/caffeine-cli/blob/main/tests/benchmarks/REPORT.md); raw JSON remains outside the repository. Keep future measurements separate if the runtime changes materially.
 
 ## Performance goals
 

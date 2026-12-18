@@ -2,13 +2,13 @@
 
 ## Current status
 
-The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.50cc7b36dd96fff75ed2f413a4ad81f8f44b986d) includes a standalone binary, Amortyx config wrapper, and SHA-256 checksums. It has been downloaded, verified, installed beside Python A0 Lite, and smoke-tested from another project. It adds compact `caffeine help --json`; it is not a feature-complete agent runtime. The official release status identifies the published artifact and does not claim feature parity.
+The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.abdbd4b561af1f859c57e0b744519a6e6977a5e5) includes the native binary, Amortyx wrapper, and SHA-256 checksums. Bare startup and commands not yet ported to Rust use the installed A0 Lite compatibility runtime. This makes the CLI usable during the port; it does not count as Rust feature parity.
 
 ## Target classes
 
 | Target | Planned delivery | Capability boundary |
 |---|---|---|
-| Linux x86_64 | Official prototype release published | Currently version, bounded help, launch validation and pipe health only; not agent or terminal parity. |
+| Linux x86_64 | Official prototype release published | Native paths cover version, help, launch validation and pipe health; interactive agent, provider, and terminal behavior uses the Python compatibility runtime. |
 | Linux aarch64 | Standalone CLI/service binary planned | Local process and terminal after target-specific parity and security tests. |
 | macOS x86_64/Apple Silicon | Standalone CLI/service binary | Native process, terminal, signing and packaging tests required. |
 | Windows x86_64/arm64 | Standalone CLI/service binary | Native process, terminal, path, interruption and packaging tests required. |
@@ -31,4 +31,4 @@ Each release should include concise categorized notes, supported-target artifact
 
 ## Parallel local install
 
-The local preview commands are `caffeine` and `caffeine-amortyx`. They install beside the existing `a0lite`/`a0` commands and use separate state homes. The Amortyx wrapper only preselects config; provider transport is not implemented. No general installer is published yet; keep the old install and its data untouched during previews.
+The local commands are `caffeine` and `caffeine-amortyx`. They install beside the existing `a0lite`/`a0` executables. Native state homes are separate; compatibility sessions use the Python runtime's config and chat store. No general installer is published yet.

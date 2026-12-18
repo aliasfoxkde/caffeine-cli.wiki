@@ -2,7 +2,7 @@
 
 ## Current status
 
-The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.abdbd4b561af1f859c57e0b744519a6e6977a5e5) includes the native binary, Amortyx wrapper, and SHA-256 checksums. Bare startup and commands not yet ported to Rust use the installed A0 Lite compatibility runtime. This makes the CLI usable during the port; it does not count as Rust feature parity.
+The current [official Linux x86_64 prototype release](https://github.com/aliasfoxkde/caffeine-cli/releases/tag/v0.1.0.45b85075e3318faff01f3bbbb6540344cd029a86) includes the native binary, Amortyx wrapper, and SHA-256 checksums. Bare startup and commands not yet ported to Rust use the installed A0 Lite compatibility runtime. `caffeine-amortyx` uses the installed credential-aware `a0lite-amortyx` launcher. This makes the CLI usable during the port; it does not count as Rust feature parity.
 
 ## Target classes
 

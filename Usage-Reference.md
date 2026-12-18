@@ -11,7 +11,7 @@
 | `caffeine --isolated <command>` | Parses the isolated launch flag; isolated chat behavior is not implemented yet. |
 | `caffeine --session=<id> <command>` | Parses a session target; session forwarding is not implemented yet. |
 
-The Rust binary implements only the listed commands plus launch-option validation. General Python command dispatch is not implemented. Unsupported commands exit with status 2; `caffeine-amortyx pipe --check` tests only the config wrapper and does not contact Amortyx.
+The Rust binary implements the listed native commands plus launch-option validation. Bare `caffeine` starts the installed Python compatibility runtime with isolated chat settings. Unsupported commands are forwarded to that runtime. `caffeine-amortyx` uses the credential-aware Python launcher; provider and agent processing are not native Rust yet.
 
 ## Python reference
 

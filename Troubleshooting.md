@@ -6,7 +6,7 @@ Download the Linux x86_64 binary, `caffeine-amortyx` wrapper and checksums from 
 
 ## Command says support is in progress
 
-The native executable currently handles `--version`, launch validation and `pipe --check`. It does not yet run provider requests, tools, chat persistence, MCP or ACP. Use the Python reference for agent work while the Rust parity plan is active.
+Native Rust currently handles `--version`, bounded help, launch validation and `pipe --check`. Bare `caffeine` opens an interactive session through installed `a0lite`; unported commands are forwarded there. `caffeine-amortyx` uses `a0lite-amortyx` to load its configured credentials. Agent turns still run in Python, not Rust. MCP, ACP and native tools remain incomplete.
 
 ## Config appears ignored
 
@@ -14,7 +14,7 @@ Rust loads trusted config roots and launch overrides at startup, but current com
 
 ## Amortyx or OpenCodifier is unavailable
 
-Neither service is currently called by Rust. Verify the service and model with its own documented health/models interface; a successful health probe does not prove a model request works. Never paste API keys into issues or logs.
+Rust does not yet call either service. The Amortyx compatibility launcher can make a real request through the Python reference. Verify the service and model with its documented health/models interface; a successful health probe does not prove a model request works. Never paste API keys into issues or logs.
 
 ## Report a reproducible bug
 
